@@ -1,0 +1,10 @@
+[project]
+name = "somabench"
+version = "0.1.0"
+description = "Tumour-normal somatic variant calling benchmark"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["nextflow==26.10.5"]
+
+[tool.uv]
+package = false

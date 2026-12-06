@@ -1,0 +1,20 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "nextflow"
+version = "26.10.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4c/39/69e6400d98493c5cf4640149bbcb8bf19b7044d7c0ab8b0b368693033557/nextflow-26.10.5.tar.gz", hash = "sha256:5adfa15a1c8181518aa2db38a5044d24b42cb0c959cec64f3685dcf8d0b6ce44", size = 7800, upload-time = "2026-11-03T05:23:55.294Z" }
+
+[[package]]
+name = "somabench"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "nextflow" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "nextflow", specifier = "==26.10.5" }]
