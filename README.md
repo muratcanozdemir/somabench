@@ -1,8 +1,8 @@
 # somabench
 
-Nextflow pipeline for tumour-normal somatic variant calling, benchmarked against the SEQC2 HCC1395 truth set. Research use only.
+Nextflow pipeline for tumour-normal somatic variant calling, and a benchmarking study of how Mutect2 and Strelka2 degrade as tumour purity and depth fall. Research use only.
 
-**Status: early.** Extract, align, mark duplicates and Mutect2 run end to end on chr20. A second caller, annotation, benchmarking inside the pipeline and CI are not done.
+**Status: early.** Extract, align, mark duplicates, Mutect2 and Strelka2 run end to end on chr20. The purity and depth study is done for one data source (GIAB HG008, chr20, three seeds). More sources, annotation, scoring inside the pipeline and CI are not done.
 
 ## Run
 
@@ -17,6 +17,25 @@ uv run nextflow run . -profile test   # 1 Mb of chr20
 uv run nextflow run .                 # all of chr20
 scripts/score.sh chr20 results/mutect2/filtered.vcf.gz
 ```
+
+## Purity and depth study
+
+How do the callers degrade as tumour purity and depth fall? Design: [docs/study.md](docs/study.md). Results on GIAB HG008 chr20: [docs/results-hg008.md](docs/results-hg008.md). Data terms for each source: [docs/data-sources.md](docs/data-sources.md).
+
+```bash
+scripts/fetch_reference_giab.sh
+uv run nextflow run main.nf --call false ...   # align both samples once (see docs/study.md)
+scripts/run_study.sh 1 2 3                      # mixtures, both callers, scoring, per seed
+scripts/score_strata.sh                         # indel recall by repeat context
+python3 -I scripts/aggregate.py > docs/results-hg008.md
+```
+
+Findings on HG008 chr20 (216 truth SNVs, 130 truth indels; purity is the fraction of reads from the tumour BAM):
+
+- SNV recall follows tumour read depth (depth × purity): about 0.9 at 30x or more, 0.8 at 15x, 0.5 at about 8x, and 0.15 or less at 3x or below.
+- Strelka2 has higher SNV recall; Mutect2 has higher precision, and the gap widens at low depth (15x: 0.7 against 0.9 or more).
+- 115 of the 130 truth indels sit in repeats, and recall there is about 0.3 at full purity and 60x for both callers, against about 0.73 for the 15 other indels. Read indel results as "in repeat-rich benchmark regions".
+- One chromosome of one cell-line pair, a draft benchmark that covers clonal variants only, and scoring by plain position and allele matching. The seeds share the same reads, so their spread understates uncertainty.
 
 ## Plan
 
@@ -55,7 +74,7 @@ Memory figures are as reported by the Nextflow trace. `bwa mem` against the full
 
 ## Data
 
-[SEQC2 somatic mutation benchmark](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/seqc/Somatic_Mutation_WG/). Whole-genome BAMs are over 120 GB each, so only the requested region is streamed. Mean depth in a 1 Mb slice of chr20 is about 62x (tumour) and 63x (normal). Data is downloaded to `data/` and not committed. The data's terms of use have not been checked.
+[SEQC2 somatic mutation benchmark](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/seqc/Somatic_Mutation_WG/). Whole-genome BAMs are over 120 GB each, so only the requested region is streamed. Mean depth in a 1 Mb slice of chr20 is about 62x (tumour) and 63x (normal). Data is downloaded to `data/` and not committed. Terms of use for each source are in [docs/data-sources.md](docs/data-sources.md). The SEQC2 results above are published as summary metrics only.
 
 ## What was tried first
 

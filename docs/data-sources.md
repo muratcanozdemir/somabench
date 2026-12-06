@@ -1,0 +1,35 @@
+# Data sources and their terms
+
+Question: how does somatic small-variant calling degrade as tumour purity and depth fall?
+
+Checked 2026-12-06. This is a reading of published pages, not legal advice.
+
+Verdicts:
+
+- **Clean**: an explicit statement permits reuse of both reads and truth set, with open access.
+- **Partly**: access is open and no restriction was found, but reads or truth set lack an explicit licence.
+- **Hold**: access or terms are restricted or could not be established.
+
+| # | Source | Terms found | Access | Small-variant truth | Illumina depth (tumour / normal) | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | [GIAB HG008](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/) tumour-normal | Donor consented to public release; [NIST terms](https://www.nist.gov/open/license) allow reuse and redistribution with acknowledgement | Open | Draft v0.4: 9,574 SNVs, 9,297 indels | 115x / 118x (mean autosome) | **Clean** |
+| 2 | [GIAB germline trios](https://www.nist.gov/programs-projects/genome-bottle) HG002-HG007, for synthetic mixtures | Ashkenazi and Chinese trios consented for commercial redistribution | Open | Germline benchmarks; somatic truth would have to be constructed from mixtures | not checked | **Clean** |
+| 3 | [SEQC2 HCC1395](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/seqc/Somatic_Mutation_WG/) | No data licence found; [NCBI policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) adds no restriction of its own; cell line is research-use | Open | v1.2.1 | about 62x / 63x per BAM used here | Partly |
+| 4 | [COLO829](https://doi.org/10.1016/j.xgen.2022.100139), ENA PRJEB27698, includes 10-75% purity series | [SV truth set](https://zenodo.org/records/4716169) is CC BY 4.0; paper says data are usable without access restrictions; no licence on reads | Open | None with a licence (SV only) | 131x / 69x; purity series 98x | Partly |
+| 5 | [CASTLE](https://github.com/CASTLE-Panel/castle) cell-line pairs, SRA PRJNA1086849 | [Calls and benchmarks](https://zenodo.org/records/16595168) are CC BY 4.0; no licence on reads; ethics statement says no consent was received | Open | In the CC BY archive; contents not yet inspected | 60-260x / 36-141x, varies by line | Partly |
+| 6 | [1000 Genomes 30x](https://www.internationalgenome.org/IGSR_disclaimer) | No embargo; "restrictions ... vary"; no named licence | Open | Germline only | 30x | Partly |
+| 7 | [SMaHT mixtures](https://doi.org/10.1016/j.xgen.2026.101390) | Paper lists dbGaP phs004193 and a data access committee; truth-set repository has no licence | Unclear | SNV and indel | up to 500x | Hold |
+| 8 | [NYGC COLO829 and others](https://github.com/nygenome/3-cancer-cell-lines-on-2-sequencers) | No licence | Raw data in dbGaP | Calls only | not checked | Hold |
+| 9 | [DREAM synthetic](https://www.synapse.org/Synapse:syn312572) | Terms page could not be read | Unknown | Yes | not checked | Hold |
+
+Not checked: Illumina Platinum Genomes.
+
+## Supporting files
+
+| File | Terms found | Verdict |
+|---|---|---|
+| [GIAB GRCh38 reference (GIABv3)](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/references/README_GIAB_Mapping_References.md) | CC0, with the NIST data use policy (acknowledge NIST; note modifications) | Clean |
+
+## Plot rule
+
+Only **Clean** sources may appear in plots whose shape can reveal the data (violin, box, density, histogram, scatter, strip, per-variant tracks). All others appear only as summary metrics.
