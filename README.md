@@ -2,7 +2,7 @@
 
 Nextflow pipeline for tumour-normal somatic variant calling, and a benchmarking study of how Mutect2 and Strelka2 degrade as tumour purity and depth fall. Research use only.
 
-**Status: early.** Extract, align, mark duplicates, Mutect2 and Strelka2 run end to end on chr20. The purity and depth study is done for one data source (GIAB HG008, chr20, three seeds). More sources, annotation, scoring inside the pipeline and CI are not done.
+**Status: early.** Extract, align, mark duplicates, Mutect2 and Strelka2 run end to end on chr20. The purity and depth study is done for two data sources (GIAB HG008 with three seeds, and a GIAB trio mixture with one seed; both on chr20). More sources, annotation, scoring inside the pipeline and CI are not done.
 
 ## Run
 
@@ -20,12 +20,12 @@ scripts/score.sh chr20 results/mutect2/filtered.vcf.gz
 
 ## Purity and depth study
 
-How do the callers degrade as tumour purity and depth fall? Design: [docs/study.md](docs/study.md). Results on GIAB HG008 chr20: [docs/results-hg008.md](docs/results-hg008.md). Data terms for each source: [docs/data-sources.md](docs/data-sources.md).
+How do the callers degrade as tumour purity and depth fall? Design: [docs/study.md](docs/study.md). Results on GIAB HG008 chr20: [docs/results-hg008.md](docs/results-hg008.md); on a GIAB trio in-silico mixture (HG002 vs HG003, 17,457 truth variants): [docs/results-trio.md](docs/results-trio.md). Data terms for each source: [docs/data-sources.md](docs/data-sources.md).
 
 ```bash
 scripts/fetch_reference_giab.sh
 uv run nextflow run main.nf --call false ...   # align both samples once (see docs/study.md)
-scripts/run_study.sh 1 2 3                      # mixtures, both callers, scoring, per seed
+scripts/run_study.sh 1 2 3                      # HG008: mixtures, both callers, scoring, per seed
 scripts/score_strata.sh                         # indel recall by repeat context
 python3 -I scripts/aggregate.py > docs/results-hg008.md
 ```
@@ -35,6 +35,7 @@ Findings on HG008 chr20 (216 truth SNVs, 130 truth indels; purity is the fractio
 - SNV recall follows tumour read depth (depth × purity): about 0.9 at 30x or more, 0.8 at 15x, 0.5 at about 8x, and 0.15 or less at 3x or below.
 - Strelka2 has higher SNV recall; Mutect2 has higher precision, and the gap widens at low depth (15x: 0.7 against 0.9 or more).
 - 115 of the 130 truth indels sit in repeats, and recall there is about 0.3 at full purity and 60x for both callers, against about 0.73 for the 15 other indels. Read indel results as "in repeat-rich benchmark regions".
+- On the trio mixtures (germline differences, so no subclonality or copy-number change), precision is 0.99 or more for both callers down to 25% purity at 60x, and the caller ranking changes: Strelka2 has higher SNV recall at 50% purity or more (0.98 against 0.91 at 60x, full purity), while Mutect2 is better when purity is low (60x, 10%: 0.44 against 0.28; 15x, 50%: 0.74 against 0.58). Strelka2 keeps higher indel recall at 30x and 15x.
 - One chromosome of one cell-line pair, a draft benchmark that covers clonal variants only, and scoring by plain position and allele matching. The seeds share the same reads, so their spread understates uncertainty.
 
 ## Plan

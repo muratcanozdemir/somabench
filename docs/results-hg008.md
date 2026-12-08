@@ -1,6 +1,6 @@
 # HG008 chr20 results (seeds 1, 2, 3)
 
-Mean ± standard deviation over seeds. The seeds share the same BAMs and the same truth variants, so the spread reflects read sampling only, not uncertainty over variants.
+Mean ± standard deviation over seeds. Seeds share the same BAMs and the same truth variants, so the spread reflects read sampling only, not uncertainty over variants.
 
 ## SNVs
 

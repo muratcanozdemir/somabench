@@ -64,6 +64,8 @@ process MUTECT2_MIX {
     path reference
     val fasta
     val region
+    path call_bed
+    val use_bed
 
     output:
     tuple val(id), val('mutect2'), path('mutect2.vcf.gz'), path('mutect2.vcf.gz.tbi')
@@ -71,7 +73,7 @@ process MUTECT2_MIX {
     script:
     """
     gatk --java-options '-Xmx5g' Mutect2 -R $fasta -I $tumour -I $normal -normal normal \\
-        -L '$region' --native-pair-hmm-threads ${task.cpus} -O raw.vcf.gz
+        -L '${use_bed ? call_bed : region}' --native-pair-hmm-threads ${task.cpus} -O raw.vcf.gz
     gatk --java-options '-Xmx5g' FilterMutectCalls -R $fasta -V raw.vcf.gz -O mutect2.vcf.gz
     """
 }

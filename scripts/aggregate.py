@@ -1,9 +1,13 @@
-"""Aggregate results/study/scores/*.tsv and strata.tsv into markdown tables.
-Usage: python3 -I scripts/aggregate.py > docs/results-hg008.md"""
-import collections, glob, statistics as st
+"""Aggregate scores (and strata.tsv if present) into markdown tables.
+Usage: python3 -I scripts/aggregate.py [RESULTS_DIR [TITLE]] > docs/results-X.md
+Default: results/study, "HG008 chr20"."""
+import collections, glob, statistics as st, sys
+
+RES = sys.argv[1] if len(sys.argv) > 1 else 'results/study'
+TITLE = sys.argv[2] if len(sys.argv) > 2 else 'HG008 chr20'
 
 d = collections.defaultdict(int)
-for f in glob.glob('results/study/scores/*.tsv'):
+for f in glob.glob(f'{RES}/scores/*.tsv'):
     for l in open(f).read().split('\n')[1:]:
         if l:
             m, c, t, me, k, n = l.split('\t')
@@ -33,8 +37,8 @@ def label(m):
     dep, pur = m.split('_')
     return f'{dep[1:]}x', f'{pur[1:]}%'
 
-print(f'# HG008 chr20 results (seeds {", ".join(map(str, seeds))})\n')
-print('Mean ± standard deviation over seeds. The seeds share the same BAMs and the same truth variants, so the spread reflects read sampling only, not uncertainty over variants.\n')
+print(f'# {TITLE} results (seeds {", ".join(map(str, seeds))})\n')
+print(('One seed.' if len(seeds) == 1 else 'Mean ± standard deviation over seeds.') + ' Seeds share the same BAMs and the same truth variants, so the spread reflects read sampling only, not uncertainty over variants.\n')
 for t, name in (('snps', 'SNVs'), ('indels', 'Indels')):
     print(f'## {name}\n')
     print('| Depth | Purity | Mutect2 recall | Strelka2 recall | Mutect2 precision | Strelka2 precision |')
@@ -46,7 +50,7 @@ for t, name in (('snps', 'SNVs'), ('indels', 'Indels')):
 
 try:
     s = collections.defaultdict(int)
-    for l in open('results/study/strata.tsv').read().split('\n')[1:]:
+    for l in open(f'{RES}/strata.tsv').read().split('\n')[1:]:
         if l:
             m, c, stt, k, n = l.split('\t')
             s[(m, c, stt, k)] = int(n)
