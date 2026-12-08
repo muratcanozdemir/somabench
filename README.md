@@ -2,7 +2,7 @@
 
 Nextflow pipeline for tumour-normal somatic variant calling, and a benchmarking study of how Mutect2 and Strelka2 degrade as tumour purity and depth fall. Research use only.
 
-**Status: early.** Extract, align, mark duplicates, Mutect2 and Strelka2 run end to end on chr20. The purity and depth study is done for two data sources (GIAB HG008 with three seeds, and a GIAB trio mixture with one seed; both on chr20). More sources, annotation, scoring inside the pipeline and CI are not done.
+**Status: early.** Extract, align, mark duplicates, Mutect2 and Strelka2 run end to end on chr20. The purity and depth study is done for three data sources on chr20 (GIAB HG008 with three seeds, a GIAB trio mixture and SEQC2 HCC1395, each with one seed). More sources, annotation, scoring inside the pipeline and CI are not done.
 
 ## Run
 
@@ -36,6 +36,7 @@ Findings on HG008 chr20 (216 truth SNVs, 130 truth indels; purity is the fractio
 - Strelka2 has higher SNV recall; Mutect2 has higher precision, and the gap widens at low depth (15x: 0.7 against 0.9 or more).
 - 115 of the 130 truth indels sit in repeats, and recall there is about 0.3 at full purity and 60x for both callers, against about 0.73 for the 15 other indels. Read indel results as "in repeat-rich benchmark regions".
 - On the trio mixtures (germline differences, so no subclonality or copy-number change), precision is 0.99 or more for both callers down to 25% purity at 60x, and the caller ranking changes: Strelka2 has higher SNV recall at 50% purity or more (0.98 against 0.91 at 60x, full purity), while Mutect2 is better when purity is low (60x, 10%: 0.44 against 0.28; 15x, 50%: 0.74 against 0.58). Strelka2 keeps higher indel recall at 30x and 15x.
+- On SEQC2 HCC1395 (1,106 truth SNVs, 42 indels, one seed; 30x and 15x only, since the normal is 61x), Mutect2 has higher SNV recall at every purity and depth (30x, 100%: 0.84 against 0.83; 15x, 25%: 0.30 against 0.18), and much higher indel recall (30x, 100%: 0.90 against 0.76), but indel precision of about 0.5 against 0.77 to 0.79 for Strelka2 at full purity. Summary tables only: [docs/results-seqc2.md](docs/results-seqc2.md).
 - One chromosome of one cell-line pair, a draft benchmark that covers clonal variants only, and scoring by plain position and allele matching. The seeds share the same reads, so their spread understates uncertainty.
 
 ## Plan

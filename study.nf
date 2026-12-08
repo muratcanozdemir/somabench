@@ -28,8 +28,9 @@ workflow {
     SPLIT_NORMAL(channel.value(normal), params.region, matched_fraction)
     pool_depth = normal_depth - params.matched_depth.toString().toDouble()
 
+    depths = params.depths instanceof List ? params.depths : params.depths.toString().tokenize(',')*.toDouble()
     grid = channel.fromList(
-        params.depths.collectMany { d -> params.purities.collect { p ->
+        depths.collectMany { d -> params.purities.collect { p ->
             ["d${d}_p${Math.round(p * 100)}_s${params.seed}".toString(), p as double, d as double, params.seed] } })
     MIX(grid, channel.value(tumour), SPLIT_NORMAL.out.pool, params.region, params.tumour_depth.toString().toDouble(), pool_depth)
 

@@ -14,7 +14,7 @@ for f in glob.glob(f'{RES}/scores/*.tsv'):
             d[(m, c, t, me, k)] += int(n)
 seeds = sorted({int(k[0].rsplit('_s', 1)[1]) for k in d})
 mixes = sorted({k[0].rsplit('_s', 1)[0] for k in d},
-               key=lambda x: (-int(x.split('_')[0][1:]), -int(x.split('_')[1][1:])))
+               key=lambda x: (-float(x.split("_")[0][1:]), -int(x.split('_')[1][1:])))
 
 def vals(m, c, t, measure):
     out = []

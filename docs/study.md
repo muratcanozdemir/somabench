@@ -33,3 +33,8 @@ Results are in [results-hg008.md](results-hg008.md). Deviations from the protoco
 - Scoring is by plain position and allele matching after normalisation. Missed indels were checked and are not a representation problem: 68 of 82 misses at 60x and full purity have no call of any kind within 10 bp. 95% of the misses have a repeat within 25 bp.
 - Indel recall is reported split by repeat context (`scripts/score_strata.sh`).
 - SNV false positives were not separated into artefacts and real variants outside the clonal benchmark.
+
+## Other sources
+
+- **GIAB trio** ([results-trio.md](results-trio.md)): one seed; the truth is germline differences between two people, so the allele-fraction bin is uninformative; Mutect2 was limited to the benchmark regions (`--call_in_bed`) because it stalled for hours at centromere pile-ups.
+- **SEQC2 HCC1395** ([results-seqc2.md](results-seqc2.md)): one seed; PASS truth variants on chr20 only (1,106 SNVs, 42 indels), with no allele fractions, so no allele-fraction bin. The normal is 61x, so the matched normal is 30x and the dilution pool 31x, and only 30x and 15x tumour depths were run. Only summary tables are published, with no plots that reveal distributions (licence tier "Partly").
