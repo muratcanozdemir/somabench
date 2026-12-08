@@ -46,3 +46,4 @@ Limits: the differences are germline, so there is no copy-number change, subclon
 | 15x | 25% | 0.13 | 0.13 | 0.99 | 1.00 |
 | 15x | 10% | 0.01 | 0.02 | 1.00 | 1.00 |
 
+The Mutect2 SNV recall plateau of about 0.91 also appears on the Chinese trio, where it was traced to the `clustered_events` filter (see [results-trio-cn.md](results-trio-cn.md) and docs/study.md); it was not re-checked on this trio.
