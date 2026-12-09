@@ -22,6 +22,8 @@ Verdicts:
 | 8 | [SMaHT mixtures](https://doi.org/10.1016/j.xgen.2026.101390) | Paper lists dbGaP phs004193 and a data access committee; truth-set repository has no licence | Unclear | SNV and indel | up to 500x | Hold |
 | 9 | [NYGC COLO829 and others](https://github.com/nygenome/3-cancer-cell-lines-on-2-sequencers) | No licence | Raw data in dbGaP | Calls only | not checked | Hold |
 | 10 | [DREAM synthetic](https://www.synapse.org/Synapse:syn312572) | Terms page could not be read | Unknown | Yes | not checked | Hold |
+| 11 | [GIAB Element AVITI](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/Element_AVITI_20240920/) short-insert 2x150, HG002 and HG003, in-silico mixtures | NIST data-use policy in the README: derivative works and redistribution allowed with acknowledgement; same donors as row 2 | Open | Same "somatic" truth as row 2 (HG002 variants absent from HG003, v4.2.1) | 80x / 79x (89x / 88x non-duplicate on chr20), BWA-MEM on GRCh38-GIABv3; differs from row 2 in platform and aligner, not in samples | **Clean** |
+| 12 | [Illumina Platinum Genomes](https://www.illumina.com/platinumgenomes.html) NA12878 and parents, ENA PRJEB3381 | "Freely available", no licence found; README says the other pedigree members' data is "not consented for public release" (dbGaP only) | Open on ENA for NA12878, NA12877 and the grandparents | PG 2017-1.0 for NA12878 and NA12877 only | 50x; raw reads need realigning | Partly; **not used** (a third germline trio adds little; consent picture unclear) |
 
 Not checked: Illumina Platinum Genomes.
 
