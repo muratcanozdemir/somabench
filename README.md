@@ -20,7 +20,7 @@ scripts/score.sh chr20 results/mutect2/filtered.vcf.gz
 
 ## Purity and depth study
 
-How do the callers degrade as tumour purity and depth fall? Design: [docs/study.md](docs/study.md). Results on GIAB HG008 chr20: [docs/results-hg008.md](docs/results-hg008.md); on a GIAB trio in-silico mixture (HG002 vs HG003, 17,457 truth variants): [docs/results-trio.md](docs/results-trio.md). Data terms for each source: [docs/data-sources.md](docs/data-sources.md).
+How do the callers degrade as tumour purity and depth fall? Full report: [docs/report.md](docs/report.md). Design: [docs/study.md](docs/study.md). Results on GIAB HG008 chr20: [docs/results-hg008.md](docs/results-hg008.md); on a GIAB trio in-silico mixture (HG002 vs HG003, 17,457 truth variants): [docs/results-trio.md](docs/results-trio.md). Data terms for each source: [docs/data-sources.md](docs/data-sources.md).
 
 ```bash
 scripts/fetch_reference_giab.sh
@@ -29,6 +29,8 @@ scripts/run_study.sh 1 2 3                      # HG008: mixtures, both callers,
 scripts/score_strata.sh                         # indel recall by repeat context
 python3 -I scripts/aggregate.py > docs/results-hg008.md
 ```
+
+![Recall and precision against tumour read depth](docs/figure-summary.svg)
 
 Findings on HG008 chr20 (216 truth SNVs, 130 truth indels; purity is the fraction of reads from the tumour BAM):
 

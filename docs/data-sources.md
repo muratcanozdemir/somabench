@@ -2,7 +2,7 @@
 
 Question: how does somatic small-variant calling degrade as tumour purity and depth fall?
 
-Checked 2026-12-06. This is a reading of published pages, not legal advice.
+Checked 2026-12-06 (rows 6, 11 and 12: 2026-12-09). This is a reading of published pages, not legal advice.
 
 Verdicts:
 
